@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="subject_mq" model="projet.erp.subject">
+            <field name="name">Management de la qualité</field>
+        </record>
+        <record id="subject_com" model="projet.erp.subject">
+            <field name="name">Communication Professionnelle 3</field>
+        </record>
+        <record id="subject_oracle" model="projet.erp.subject">
+            <field name="name">Oracle SQL Turning</field>
+        </record>
+        <record id="subject_sec" model="projet.erp.subject">
+            <field name="name">Sécurité des Systèmes d'information</field>
+        </record>
+        <record id="subject_ang" model="projet.erp.subject">
+            <field name="name">Anglais 9</field>
+        </record>
+        <record id="subject_erp" model="projet.erp.subject">
+            <field name="name">E.R.P</field>
+        </record>
+        <record id="subject_j2ee" model="projet.erp.subject">
+            <field name="name">J2EE</field>
+        </record>
+        <record id="subject_dl" model="projet.erp.subject">
+            <field name="name">Deep Learning</field>
+        </record>
+        <record id="subject_dev" model="projet.erp.subject">
+            <field name="name">Développement Multiplateforme</field>
+        </record>
+        <record id="subject_mkt" model="projet.erp.subject">
+            <field name="name">Marketing des N.T.I.C</field>
+        </record>
+        <record id="subject_data" model="projet.erp.subject">
+            <field name="name">Data Mining et Big Data</field>
+        </record>
+        <record id="subject_arch" model="projet.erp.subject">
+            <field name="name">Architecture des Complexes d'Entreprises</field>
+        </record>
+    </data>
+</odoo>

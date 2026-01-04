@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_evaluation_form" model="ir.ui.view">
+        <field name="name">projet.erp.evaluation.form</field>
+        <field name="model">projet.erp.evaluation</field>
+        <field name="arch" type="xml">
+            <form string="Evaluation">
+                <header>
+                    <button name="action_send_email" string="Envoyer par Email" type="object" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Titre de l'évaluation"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <!-- Changed to Many2one -->
+                            <field name="student_id"/>
+                            <!-- Readonly related field -->
+                            <field name="class_id" readonly="1"/>
+                            <field name="subject_id"/>
+                            <field name="evaluation_type_id"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <!-- Changed teacher_id to teacher_name -->
+                            <field name="teacher_name"/>
+                            <field name="note"/>
+                            <!-- Added Mention (Many2one) -->
+                            <field name="mention_id" widget="badge"/>
+                            <field name="coefficient"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Commentaires">
+                            <field name="comment" placeholder="Ajouter des commentaires..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_evaluation_tree" model="ir.ui.view">
+        <field name="name">projet.erp.evaluation.tree</field>
+        <field name="model">projet.erp.evaluation</field>
+        <field name="arch" type="xml">
+            <!-- Added decoration-danger and decoration-success -->
+            <tree string="Evaluations" decoration-danger="note &lt; 10" decoration-success="note &gt;= 10">
+                <field name="name"/>
+                <field name="student_name"/>
+                <field name="class_id"/>
+                <field name="subject_id"/>
+                <field name="evaluation_type_id"/>
+                <field name="date"/>
+                <field name="note"/>
+                <field name="comment" optional="show"/>
+                <field name="mention_id" widget="badge" decoration-danger="note &lt; 10" decoration-success="note &gt;= 14" decoration-warning="note &gt;= 10 and note &lt; 12" decoration-info="note &gt;= 12 and note &lt; 14"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_evaluation_graph" model="ir.ui.view">
+        <field name="name">projet.erp.evaluation.graph</field>
+        <field name="model">projet.erp.evaluation</field>
+        <field name="arch" type="xml">
+            <graph string="Analyse des Notes" type="bar">
+                <field name="class_id" type="row"/>
+                <field name="note" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_evaluation_search" model="ir.ui.view">
+        <field name="name">projet.erp.evaluation.search</field>
+        <field name="model">projet.erp.evaluation</field>
+        <field name="arch" type="xml">
+            <search string="Recherche Evaluations">
+                <field name="name"/>
+                <field name="student_name"/>
+                <field name="class_id"/>
+                <field name="subject_id"/>
+                <filter string="Mes Evaluations" name="my_evaluations" domain="[('teacher_name', 'ilike', 'Ait daoud')]"/>
+                <group expand="0" string="Regrouper par">
+                    <filter string="Classe" name="group_by_class" context="{'group_by': 'class_id'}"/>
+                    <filter string="Matière" name="group_by_subject" context="{'group_by': 'subject_id'}"/>
+                    <filter string="Type" name="group_by_type" context="{'group_by': 'evaluation_type_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_evaluation" model="ir.actions.act_window">
+        <field name="name">Evaluations</field>
+        <field name="res_model">projet.erp.evaluation</field>
+        <field name="view_mode">tree,form,graph</field>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem id="menu_projet_erp_root" name="Projet ERP" sequence="10"/>
+    <menuitem id="menu_evaluation" name="Evaluations" parent="menu_projet_erp_root" action="action_evaluation" sequence="10"/>
+
+</odoo>

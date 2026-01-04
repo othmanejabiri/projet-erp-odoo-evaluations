@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="email_template_evaluation" model="mail.template">
+            <field name="name">Evaluation Result - Send by Email</field>
+            <field name="model_id" ref="model_projet_erp_evaluation"/>
+            <field name="email_from">{{ (object.create_uid.email_formatted or user.email_formatted) }}</field>
+            <field name="email_to">{{ object.student_id.parent_email }}</field>
+            <field name="subject">Résultat Evaluation: {{ object.name }}</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        Bonjour,
+                        <br/><br/>
+                        Voici le résultat de l'évaluation <strong><t t-out="object.name"/></strong> pour votre enfant <strong><t t-out="object.student_name"/></strong>.
+                        <br/><br/>
+                        <ul>
+                            <li><strong>Matière:</strong> <t t-out="object.subject_id.name"/></li>
+                            <li><strong>Note:</strong> <t t-out="object.note"/> / 20</li>
+                            <li><strong>Mention:</strong> <t t-out="object.mention_id.name"/></li>
+                        </ul>
+                        <br/>
+                        Cordialement,
+                        <br/>
+                        L'équipe Pédagogique
+                    </p>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

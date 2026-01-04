@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mention_form" model="ir.ui.view">
+        <field name="name">projet.erp.mention.form</field>
+        <field name="model">projet.erp.mention</field>
+        <field name="arch" type="xml">
+            <form string="Mention">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="min_note"/>
+                        <field name="color" widget="color_picker"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mention_tree" model="ir.ui.view">
+        <field name="name">projet.erp.mention.tree</field>
+        <field name="model">projet.erp.mention</field>
+        <field name="arch" type="xml">
+            <tree string="Mentions" editable="bottom">
+                <field name="name"/>
+                <field name="min_note"/>
+                <field name="color" widget="color_picker"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_mention" model="ir.actions.act_window">
+        <field name="name">Mentions</field>
+        <field name="res_model">projet.erp.mention</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_mention" name="Mentions" parent="menu_configuration" action="action_mention" sequence="20"/>
+</odoo>

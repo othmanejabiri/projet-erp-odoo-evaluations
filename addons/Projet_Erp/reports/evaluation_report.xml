@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="report_evaluation" model="ir.actions.report">
+        <field name="name">Fiche d'Evaluation</field>
+        <field name="model">projet.erp.evaluation</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">Projet_Erp.report_evaluation_template</field>
+        <field name="report_file">Projet_Erp.report_evaluation_template</field>
+        <field name="binding_model_id" ref="model_projet_erp_evaluation"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_evaluation_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Fiche d'Evaluation</h2>
+                        <div class="row mt32 mb32">
+                            <div class="col-6">
+                                <strong>Titre:</strong> <span t-field="doc.name"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Date:</strong> <span t-field="doc.date"/>
+                            </div>
+                        </div>
+                        <div class="row mt32 mb32">
+                            <div class="col-6">
+                                <strong>Etudiant:</strong> <span t-field="doc.student_name"/><br/>
+                                <strong>Classe:</strong> <span t-field="doc.class_id.name"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Matière:</strong> <span t-field="doc.subject_id.name"/><br/>
+                                <strong>Enseignant:</strong> <span t-field="doc.teacher_name"/><br/>
+                                <strong>Type:</strong> <span t-field="doc.evaluation_type_id.name"/> (Coeff: <span t-field="doc.evaluation_type_id.coefficient"/>)
+                            </div>
+                        </div>
+                        
+                        <div class="row mt64">
+                            <div class="col-12 text-center">
+                                <h1 style="font-size: 48px; border: 2px solid black; display: inline-block; padding: 10px;">
+                                    Note: <span t-field="doc.note"/> / 20
+                                </h1>
+                                <h3 t-if="doc.mention_id">Mention: <span t-field="doc.mention_id.name"/></h3>
+                            </div>
+                        </div>
+
+                        <div class="row mt32" t-if="doc.comment">
+                            <div class="col-12">
+                                <strong>Commentaires:</strong>
+                                <p t-field="doc.comment"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

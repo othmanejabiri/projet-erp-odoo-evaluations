@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_student_form" model="ir.ui.view">
+        <field name="name">projet.erp.student.form</field>
+        <field name="model">projet.erp.student</field>
+        <field name="arch" type="xml">
+            <form string="Etudiant">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="parent_email"/>
+                        <field name="class_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_student_tree" model="ir.ui.view">
+        <field name="name">projet.erp.student.tree</field>
+        <field name="model">projet.erp.student</field>
+        <field name="arch" type="xml">
+            <tree string="Etudiants" editable="bottom">
+                <field name="name"/>
+                <field name="class_id"/>
+                <field name="parent_email"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_student" model="ir.actions.act_window">
+        <field name="name">Etudiants</field>
+        <field name="res_model">projet.erp.student</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_student" name="Etudiants" parent="menu_projet_erp_root" action="action_student" sequence="15"/>
+</odoo>

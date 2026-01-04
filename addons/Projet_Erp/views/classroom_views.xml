@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_classroom_form" model="ir.ui.view">
+        <field name="name">projet.erp.classroom.form</field>
+        <field name="model">projet.erp.classroom</field>
+        <field name="arch" type="xml">
+            <form string="Classe">
+                <header>
+                    <button name="action_compute_average" string="Calculer la Moyenne" type="object" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="level"/>
+                        </group>
+                        <group>
+                            <field name="student_count"/>
+                            <field name="average_grade" widget="progressbar"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Etudiants">
+                            <field name="student_ids"/>
+                        </page>
+                        <page string="Evaluations">
+                            <field name="evaluation_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_classroom_tree" model="ir.ui.view">
+        <field name="name">projet.erp.classroom.tree</field>
+        <field name="model">projet.erp.classroom</field>
+        <field name="arch" type="xml">
+            <tree string="Classes">
+                <field name="name"/>
+                <field name="level"/>
+                <field name="student_count"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_classroom" model="ir.actions.act_window">
+        <field name="name">Classes</field>
+        <field name="res_model">projet.erp.classroom</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_classroom" name="Classes" parent="menu_projet_erp_root" action="action_classroom" sequence="20"/>
+</odoo>

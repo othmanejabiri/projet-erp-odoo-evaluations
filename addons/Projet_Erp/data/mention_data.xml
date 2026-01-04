@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="mention_excellent" model="projet.erp.mention">
+            <field name="name">Excellent</field>
+            <field name="min_note">18.0</field>
+            <field name="color">10</field> <!-- Vert -->
+        </record>
+        <record id="mention_tres_bien" model="projet.erp.mention">
+            <field name="name">Très Bien</field>
+            <field name="min_note">16.0</field>
+            <field name="color">10</field> <!-- Vert -->
+        </record>
+        <record id="mention_bien" model="projet.erp.mention">
+            <field name="name">Bien</field>
+            <field name="min_note">14.0</field>
+            <field name="color">4</field> <!-- Bleu -->
+        </record>
+        <record id="mention_assez_bien" model="projet.erp.mention">
+            <field name="name">Assez Bien</field>
+            <field name="min_note">12.0</field>
+            <field name="color">3</field> <!-- Bleu ciel -->
+        </record>
+        <record id="mention_passable" model="projet.erp.mention">
+            <field name="name">Passable</field>
+            <field name="min_note">10.0</field>
+            <field name="color">1</field> <!-- Orange -->
+        </record>
+        <record id="mention_insuffisant" model="projet.erp.mention">
+            <field name="name">Insuffisant</field>
+            <field name="min_note">0.0</field>
+            <field name="color">0</field> <!-- Rouge -->
+        </record>
+    </data>
+</odoo>

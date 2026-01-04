@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_projet_erp_evaluation,projet.erp.evaluation,model_projet_erp_evaluation,base.group_user,1,1,1,1
+access_projet_erp_classroom,projet.erp.classroom,model_projet_erp_classroom,base.group_user,1,1,1,1
+access_projet_erp_evaluation_type,projet.erp.evaluation.type,model_projet_erp_evaluation_type,base.group_user,1,1,1,1
+access_projet_erp_mention,projet.erp.mention,model_projet_erp_mention,base.group_user,1,1,1,1
+access_projet_erp_subject,projet.erp.subject,model_projet_erp_subject,base.group_user,1,1,1,1
+access_projet_erp_student,projet.erp.student,model_projet_erp_student,base.group_user,1,1,1,1

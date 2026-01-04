@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_evaluation_type_form" model="ir.ui.view">
+        <field name="name">projet.erp.evaluation.type.form</field>
+        <field name="model">projet.erp.evaluation.type</field>
+        <field name="arch" type="xml">
+            <form string="Type d'Evaluation">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="coefficient"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_evaluation_type_tree" model="ir.ui.view">
+        <field name="name">projet.erp.evaluation.type.tree</field>
+        <field name="model">projet.erp.evaluation.type</field>
+        <field name="arch" type="xml">
+            <tree string="Types d'Evaluation">
+                <field name="name"/>
+                <field name="coefficient"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_evaluation_type" model="ir.actions.act_window">
+        <field name="name">Types d'Evaluation</field>
+        <field name="res_model">projet.erp.evaluation.type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_configuration" name="Configuration" parent="menu_projet_erp_root" sequence="100"/>
+    <menuitem id="menu_evaluation_type" name="Types d'Evaluation" parent="menu_configuration" action="action_evaluation_type" sequence="10"/>
+</odoo>

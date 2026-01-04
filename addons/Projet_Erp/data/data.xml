@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Types d'Evaluation -->
+        <record id="type_devoir" model="projet.erp.evaluation.type">
+            <field name="name">Devoir</field>
+            <field name="coefficient">1.0</field>
+        </record>
+        <record id="type_tp" model="projet.erp.evaluation.type">
+            <field name="name">TP</field>
+            <field name="coefficient">2.0</field>
+        </record>
+        <record id="type_projet" model="projet.erp.evaluation.type">
+            <field name="name">Projet</field>
+            <field name="coefficient">3.0</field>
+        </record>
+        <record id="type_examen" model="projet.erp.evaluation.type">
+            <field name="name">Examen</field>
+            <field name="coefficient">4.0</field>
+        </record>
+
+        <!-- Classes 5IIR Groupe 1 to 10 -->
+        <record id="class_5iir_g1" model="projet.erp.classroom">
+            <field name="name">5IIR Groupe 1</field>
+            <field name="level">5</field>
+        </record>
+        <record id="class_5iir_g2" model="projet.erp.classroom">
+            <field name="name">5IIR Groupe 2</field>
+            <field name="level">5</field>
+        </record>
+        <record id="class_5iir_g3" model="projet.erp.classroom">
+            <field name="name">5IIR Groupe 3</field>
+            <field name="level">5</field>
+        </record>
+        <record id="class_5iir_g4" model="projet.erp.classroom">
+            <field name="name">5IIR Groupe 4</field>
+            <field name="level">5</field>
+        </record>
+        <record id="class_5iir_g5" model="projet.erp.classroom">
+            <field name="name">5IIR Groupe 5</field>
+            <field name="level">5</field>
+        </record>
+        <record id="class_5iir_g6" model="projet.erp.classroom">
+            <field name="name">5IIR Groupe 6</field>
+            <field name="level">5</field>
+        </record>
+        <record id="class_5iir_g7" model="projet.erp.classroom">
+            <field name="name">5IIR Groupe 7</field>
+            <field name="level">5</field>
+        </record>
+        <record id="class_5iir_g8" model="projet.erp.classroom">
+            <field name="name">5IIR Groupe 8</field>
+            <field name="level">5</field>
+        </record>
+        <record id="class_5iir_g9" model="projet.erp.classroom">
+            <field name="name">5IIR Groupe 9</field>
+            <field name="level">5</field>
+        </record>
+        <record id="class_5iir_g10" model="projet.erp.classroom">
+            <field name="name">5IIR Groupe 10</field>
+            <field name="level">5</field>
+        </record>
+    </data>
+</odoo>
